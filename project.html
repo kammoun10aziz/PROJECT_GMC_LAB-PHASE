@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Act For Earth_Dashboard</title>
+    <link rel="icon" href="iconn.png" type="image/png" />
+    <link rel="stylesheet" href="project.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">ACT FOR EARTH <span>//</span></div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchSection('home', event)">
+          Overview
+        </button>
+        <button class="tab-btn" onclick="switchSection('tracker', event)">
+          Action Tracker
+        </button>
+        <button class="tab-btn" onclick="switchSection('contact', event)">
+          Join Network
+        </button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section id="home" class="content-section active">
+        <div class="hero-banner">
+          <h1>Protecting Our Eco-Systems</h1>
+          <p>
+            Human activity is fundamentally altering our planetary balance.
+            Explore the six critical threats below and hit the simulator
+            triggers to analyze their long-term consequences.
+          </p>
+        </div>
+
+        <div class="threat-grid">
+          <div class="threat-card">
+            <h3>🏭 Air Pollution</h3>
+            <p>
+              Fossil fuels and factory smoke release massive carbon layers into
+              our atmosphere, trapping extreme solar heat.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq1')">
+              See Consequences
+            </button>
+            <p id="conseq1" class="consequence-text hidden">
+              Triggers severe breathing conditions, creates intense smog
+              blankets across urban centers, and rapidly drives global warming
+              cycles.
+            </p>
+          </div>
+
+          <div class="threat-card">
+            <h3>🌊 Ocean Plastics</h3>
+            <p>
+              Millions of tons of synthetic garbage and plastic micro-particles
+              are dumped into marine channels daily.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq2')">
+              See Consequences
+            </button>
+            <p id="conseq2" class="consequence-text hidden">
+              Destroys fragile coral reefs, poisons marine ecosystems, and
+              allows toxins to enter our global food supply chain.
+            </p>
+          </div>
+
+          <div class="threat-card">
+            <h3>🌲 Deforestation</h3>
+            <p>
+              Massive sections of primary rainforests are cleared away every
+              single hour for agricultural expansion.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq3')">
+              See Consequences
+            </button>
+            <p id="conseq3" class="consequence-text hidden">
+              Eliminates crucial natural carbon sinks, causes catastrophic soil
+              erosion, and drives thousands of animal species to extinction.
+            </p>
+          </div>
+
+          <div class="threat-card">
+            <h3>🧊 Ice Cap Melting</h3>
+            <p>
+              Rising worldwide temperatures cause historic polar ice caps and
+              glaciers to disintegrate rapidly.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq4')">
+              See Consequences
+            </button>
+            <p id="conseq4" class="consequence-text hidden">
+              Causes global sea levels to rise significantly, flooding coastal
+              communities and destroying polar wildlife habitats.
+            </p>
+          </div>
+
+          <div class="threat-card">
+            <h3>🐝 Biodiversity Loss</h3>
+            <p>
+              Intense pesticide usage and expanding urban commercial
+              developments wipe out thousands of natural insect habitats.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq5')">
+              See Consequences
+            </button>
+            <p id="conseq5" class="consequence-text hidden">
+              Disrupts key agricultural pollination networks, causing crops to
+              collapse and threatening regional food security.
+            </p>
+          </div>
+
+          <div class="threat-card">
+            <h3>🏜️ Desertification</h3>
+            <p>
+              Over-farming and extreme heat waves transform once-fertile
+              grasslands into completely dry, sterile terrain.
+            </p>
+            <button class="reveal-btn" onclick="toggleConsequence('conseq6')">
+              See Consequences
+            </button>
+            <p id="conseq6" class="consequence-text hidden">
+              Destroys local agricultural resources, triggers widespread food
+              shortages, and forces large populations to migrate.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tracker" class="content-section">
+        <div class="section-title">
+          <h2>Eco-Action Points Tracker</h2>
+          <p>
+            Activate personal tasks to compute your ecological balance sheet
+            points score in real time.
+          </p>
+        </div>
+
+        <div class="scoreboard">
+          <p>CURRENT BALANCE: <span id="scoreDisplay">0</span> ECO POINTS</p>
+        </div>
+
+        <div class="tracker-split-layout">
+          <div class="tracker-column">
+            <div class="task-card" id="task1" onclick="toggleTask('task1', 15)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Eliminate Single-Use Plastics</h4>
+                <p>Switch to reusable containers and fabric bags. (+15 Pts)</p>
+              </div>
+            </div>
+
+            <div class="task-card" id="task2" onclick="toggleTask('task2', 20)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Optimize Energy Profiles</h4>
+                <p>
+                  Power down background electronics and unplug idle blocks. (+20
+                  Pts)
+                </p>
+              </div>
+            </div>
+
+            <div class="task-card" id="task3" onclick="toggleTask('task3', 25)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Support Green Cleanups</h4>
+                <p>
+                  Participate in local environmental community cleanup projects.
+                  (+25 Pts)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracker-column">
+            <div class="task-card" id="task4" onclick="toggleTask('task4', 15)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Conserve Water Reserves</h4>
+                <p>
+                  Reduce running water run times during daily routines. (+15
+                  Pts)
+                </p>
+              </div>
+            </div>
+
+            <div class="task-card" id="task5" onclick="toggleTask('task5', 30)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Transition to Eco-Transit</h4>
+                <p>
+                  Walk, cycle, or use shared transit options whenever possible.
+                  (+30 Pts)
+                </p>
+              </div>
+            </div>
+
+            <div class="task-card" id="task6" onclick="toggleTask('task6', 20)">
+              <div class="checkbox-box"></div>
+              <div class="task-text">
+                <h4>Implement Source Composting</h4>
+                <p>
+                  Separate natural food organic waste directly from standard
+                  refuse. (+20 Pts)
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="donation-vault-box">
+          <h3>🌍 Simulated Earth Preservation Funding</h3>
+          <p class="vault-subtitle">
+            Drag the tracker control slider to project monthly funding goals and
+            ecological protection yields:
+          </p>
+
+          <div class="slider-row">
+            <input
+              type="range"
+              id="fundingSlider"
+              min="0"
+              max="100"
+              value="20"
+              oninput="updateFundingMetric()"
+            />
+            <div class="value-badge">$<span id="fundingValue">20</span>/mo</div>
+          </div>
+
+          <div class="simulated-impact-badge">
+            <p>PROJECTED COMMUNITY YIELD ANALYSIS:</p>
+            <h4 id="impactOutput">60 Saplings Funded / Month</h4>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="content-section">
+        <div class="section-title">
+          <h2>Join the Environmental Liaison Network</h2>
+          <p>
+            Submit your observation message logs straight to our project hub
+            terminal.
+          </p>
+        </div>
+
+        <form id="liaisonForm" class="styled-form">
+          <div class="form-group">
+            <label>Observer Identity Name</label>
+            <input type="text" id="senderName" placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label>Electronic Mail Address</label>
+            <input
+              type="email"
+              id="senderEmail"
+              placeholder="name@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>Observation Message Statement</label>
+            <textarea
+              id="senderMessage"
+              rows="5"
+              placeholder="Write your message details here..."
+            ></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Transmit Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p>&copy; 2026 Act For Earth Dashboard . created by Med Aziz Kammoun.</p>
+    </footer>
+
+    <script src="project.js"></script>
+  </body>
+</html>
